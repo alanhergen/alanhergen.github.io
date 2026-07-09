@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alan Hergenreder</title>
+
+    <link rel="icon" type="image/png" href="data/images/favicon.png?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <aside>
+        <div class="aside-header">
+            <div class="logo">
+                <span class="white-text">Alan</span><br><span class="gold-text">Hergenreder</span>
+            </div>
+            <button type="button" class="lang-btn" aria-label="Switch to English">EN</button>
+        </div>
+        
+        <nav>
+            <a href="#aplicaciones" data-i18n="nav.applications">Aplicaciones</a>
+            <a href="#juegos" data-i18n="nav.games">Juegos</a>
+            <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+            <div class="sidebar-contact-div">
+                <!-- <p class="sidebar-contact-note"></p> -->
+                <a href="mailto:alan.hergen@gmail.com?subject=Contacto%20desde%20la%20Web" class="sidebar-mail-btn" data-i18n-mailto>
+                    <i class="fa-solid fa-envelope"></i>
+                    <span data-i18n="nav.contact">Contacto</span>
+                </a>
+            </div>
+            
+        </nav>
+    </aside>
+
+    <main>
+        <section id="aplicaciones">
+            <h2 data-i18n="sections.applications.title">Aplicaciones</h2>
+            <p data-i18n="sections.applications.description">Hice algunas herramientas básicas compatibles con Windows y Linux.</p>
+            <div class="grid-placeholder">
+                
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="data/images/crono.png" alt="Previsualización de Crono" data-i18n-attr="alt:cards.crono.alt">
+                    </div>
+                    <div class="card-body">
+                        <h3>Crono</h3>
+                        <p class="ps" data-i18n="cards.crono.description">Cronómetro con estética de speedrun</p>
+                    </div>
+                    <div class="card-options">
+                        <a href="https://github.com/alanhergen/crono/releases/latest/download/crono-windows.zip" class="download-btn"><i class="fa-brands fa-windows"></i> Windows</a>
+                        <a href="https://github.com/alanhergen/crono/releases/latest/download/Crono-x86_64.AppImage" class="download-btn"><i class="fa-brands fa-linux"></i> Linux</a>
+                        <a href="https://github.com/alanhergen/crono" class="github-btn" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub" data-i18n-attr="aria-label:common.viewOnGithub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="data/images/joystick.png" alt="Previsualización de Joystick Viewer" data-i18n-attr="alt:cards.joystick.alt">
+                    </div>
+                    <div class="card-body">
+                        <h3>Joystick Viewer</h3>
+                        <p class="ps" data-i18n="cards.joystick.description">Visualizador de inputs de joystick de ps2 y ps4</p>
+                    </div>
+                    <div class="card-options">
+                        <a href="https://github.com/alanhergen/joystick-viewer/releases/latest/download/joystick-viewer-windows.zip" class="download-btn"><i class="fa-brands fa-windows"></i> Windows</a>
+                        <a href="https://github.com/alanhergen/joystick-viewer/releases/latest/download/Joystick_Viewer-x86_64.AppImage" class="download-btn"><i class="fa-brands fa-linux"></i> Linux</a>
+                        <a href="https://github.com/alanhergen/joystick-viewer" class="github-btn" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub" data-i18n-attr="aria-label:common.viewOnGithub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="data/images/selex.png" alt="Previsualización de Selex" data-i18n-attr="alt:cards.selex.alt">
+                    </div>
+                    <div class="card-body">
+                        <h3>Selex</h3>
+                        <p class="ps" data-i18n="cards.selex.description">Selector aleatorio de imágenes locales</p>
+                    </div>
+                    <div class="card-options">
+                        <a href="https://github.com/alanhergen/selex/releases/latest/download/selex-windows.zip" class="download-btn"><i class="fa-brands fa-windows"></i> Windows</a>
+                        <a href="https://github.com/alanhergen/selex/releases/latest/download/Selex-x86_64.AppImage" class="download-btn"><i class="fa-brands fa-linux"></i> Linux</a>
+                        <a href="https://github.com/alanhergen/selex" class="github-btn" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub" data-i18n-attr="aria-label:common.viewOnGithub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="juegos">
+            <h2 data-i18n="sections.games.title">Juegos</h2>
+            <p data-i18n="sections.games.description">
+                Me gusta desarrollar juegos, pero no tengo experiencia dibujando o creando música, acá voy a poner los proyectos que vaya realizando.
+            </p>
+            <!-- <div class="grid-placeholder">
+                
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="data/images/juegoA.png" alt="Proyecto Juego A">
+                    </div>
+                    <div class="card-body">
+                        <h3>Proyecto Juego A</h3>
+                        <p class="ps">Describe aquí la temática, tecnologías y mecánicas de tu juego.</p>
+                    </div>
+                    <div class="card-options">
+                        <a href="URL_WINDOWS_JUEGO_A" class="download-btn"><i class="fa-brands fa-windows"></i> Windows</a>
+                        <a href="URL_LINUX_JUEGO_A" class="download-btn"><i class="fa-brands fa-linux"></i> Linux</a>
+                        <a href="URL_GITHUB_JUEGO_A" class="github-btn" aria-label="Ver en GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="data/images/juegoB.png" alt="Proyecto Juego B">
+                    </div>
+                    <div class="card-body">
+                        <h3>Proyecto Juego B</h3>
+                        <p class="ps">Describe aquí la temática, tecnologías y mecánicas de tu juego.</p>
+                    </div>
+                    <div class="card-options">
+                        <a href="URL_WINDOWS_JUEGO_B" class="download-btn"><i class="fa-brands fa-windows"></i> Windows</a>
+                        <a href="URL_LINUX_JUEGO_B" class="download-btn"><i class="fa-brands fa-linux"></i> Linux</a>
+                        <a href="URL_GITHUB_JUEGO_B" class="github-btn" aria-label="Ver en GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+            </div> -->
+        </section>
+        
+        <section id="sobre-mi">
+            <h1 data-i18n="sections.about.title">Sobre mí</h1>
+            <p class="p-large" data-i18n-html="sections.about.description"> 
+                Soy estudiante en ciencias de la computación. <br>
+                Me gusta el ejercicio físico, los videojuegos y el ajedrez. <br>
+                Creo en Dios. <br>
+            </p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
