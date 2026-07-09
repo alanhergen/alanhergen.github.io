@@ -334,3 +334,233 @@ p {
 html {
     scroll-behavior: smooth;
 }
+
+/* Header móvil */
+.mobile-header {
+    display: none;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+    }
+
+    .mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        height: 3.75rem;
+        padding: 0 1rem;
+        background-color: #1a1a1e;
+        border-bottom: 1px solid #29292e;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        background: transparent;
+        border: 1px solid #29292e;
+        border-radius: 6px;
+        color: #e1e1e6;
+        font-size: 1.15rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+        border-color: #fcc52b;
+        color: #fcc52b;
+    }
+
+    .mobile-logo {
+        font-family: 'TitanCustom', sans-serif;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-align: center;
+        flex: 1;
+        padding: 0 0.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .lang-btn-mobile {
+        min-width: 2.5rem;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .lang-btn-sidebar {
+        display: none;
+    }
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 150;
+        background-color: rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .sidebar-overlay.visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    aside {
+        width: min(85vw, 320px);
+        min-width: unset;
+        z-index: 160;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        padding: 2rem 1.5rem;
+        top: 0;
+    }
+
+    aside.open {
+        transform: translateX(0);
+    }
+
+    .aside-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    nav a {
+        padding: 0.9rem 0.75rem;
+        font-size: 1.1rem;
+    }
+
+    .sidebar-mail-btn {
+        padding: 0.9rem 0.75rem;
+        font-size: 1.1rem;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 5.5rem 1.25rem 2rem;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    section {
+        padding: 3rem 0;
+        scroll-margin-top: 4.5rem;
+    }
+
+    #aplicaciones {
+        padding-top: 0;
+    }
+
+    section:last-of-type {
+        padding-bottom: 4rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    p,
+    .p-large {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+
+    .ps {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+
+    .grid-placeholder {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    .card-body {
+        padding: 1.25rem 1.25rem 0.75rem;
+    }
+
+    .card h3 {
+        font-size: 1.35rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-options {
+        position: static;
+        transform: none;
+        padding: 0.75rem 1.25rem 1.25rem;
+        background-color: transparent;
+        border-top: none;
+    }
+
+    .card:hover,
+    .card:focus-within {
+        transform: none;
+    }
+
+    .download-btn {
+        font-size: 0.9rem;
+        padding: 0.65rem;
+    }
+
+    .download-btn i,
+    .github-btn i {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 5rem 1rem 2rem;
+    }
+
+    h1 {
+        font-size: 1.65rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .card-options {
+        flex-wrap: wrap;
+    }
+
+    .download-btn {
+        flex: 1 1 calc(50% - 0.5rem);
+        min-width: 0;
+    }
+
+    .github-btn {
+        flex: 0 0 auto;
+    }
+}

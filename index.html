@@ -11,12 +11,24 @@
 </head>
 <body>
 
-    <aside>
+    <header class="mobile-header">
+        <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="mobile-logo">
+            <span class="white-text">Alan</span> <span class="gold-text">Hergen</span>
+        </div>
+        <button type="button" class="lang-btn lang-btn-mobile" aria-label="Switch to English">EN</button>
+    </header>
+
+    <div class="sidebar-overlay" hidden></div>
+
+    <aside id="sidebar">
         <div class="aside-header">
             <div class="logo">
                 <span class="white-text">Alan</span><br><span class="gold-text">Hergenreder</span>
             </div>
-            <button type="button" class="lang-btn" aria-label="Switch to English">EN</button>
+            <button type="button" class="lang-btn lang-btn-sidebar" aria-label="Switch to English">EN</button>
         </div>
         
         <nav>

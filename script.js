@@ -57,6 +57,8 @@ function t(key) {
     return translations[currentLang][key] ?? translations.es[key] ?? key;
 }
 
+let updateMenuToggleLabel = () => {};
+
 function applyTranslations() {
     document.documentElement.lang = currentLang;
 
@@ -81,11 +83,53 @@ function applyTranslations() {
 
     document.title = t('title');
 
-    const langBtn = document.querySelector('.lang-btn');
-    if (langBtn) {
+    document.querySelectorAll('.lang-btn').forEach((langBtn) => {
         langBtn.textContent = currentLang === 'es' ? 'EN' : 'ES';
         langBtn.setAttribute('aria-label', currentLang === 'es' ? 'Switch to English' : 'Cambiar a español');
+    });
+
+    updateMenuToggleLabel();
+}
+
+function setupMobileMenu() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const langBtnMobile = document.querySelector('.lang-btn-mobile');
+    const langBtnSidebar = document.querySelector('.lang-btn-sidebar');
+
+    if (!sidebar || !overlay || !menuToggle) return;
+
+    function setMenuOpen(isOpen) {
+        sidebar.classList.toggle('open', isOpen);
+        overlay.classList.toggle('visible', isOpen);
+        overlay.hidden = !isOpen;
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        updateMenuToggleLabel();
+        menuToggle.querySelector('i').className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        document.body.style.overflow = isOpen ? 'hidden' : '';
     }
+
+    updateMenuToggleLabel = () => {
+        const isOpen = sidebar.classList.contains('open');
+        const openLabel = currentLang === 'es' ? 'Abrir menú' : 'Open menu';
+        const closeLabel = currentLang === 'es' ? 'Cerrar menú' : 'Close menu';
+        menuToggle.setAttribute('aria-label', isOpen ? closeLabel : openLabel);
+    };
+
+    menuToggle.addEventListener('click', () => setMenuOpen(!sidebar.classList.contains('open')));
+    overlay.addEventListener('click', () => setMenuOpen(false));
+
+    sidebar.querySelectorAll('nav a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    langBtnMobile?.addEventListener('click', toggleLang);
+    langBtnSidebar?.addEventListener('click', toggleLang);
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) setMenuOpen(false);
+    });
 }
 
 function toggleLang() {
@@ -94,6 +138,5 @@ function toggleLang() {
     applyTranslations();
 }
 
-document.querySelector('.lang-btn')?.addEventListener('click', toggleLang);
-
 applyTranslations();
+setupMobileMenu();
