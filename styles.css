@@ -371,7 +371,6 @@ p {
 
 .card:hover,
 .card:focus-within {
-    transform: translateY(-5px);
     border-color: #fcc52b;
     box-shadow: 0 6px 25px rgba(252, 197, 43, 0.08);
 }
